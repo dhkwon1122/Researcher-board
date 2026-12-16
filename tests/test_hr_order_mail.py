@@ -165,6 +165,11 @@ def test_auto_send_once_at_due_time(paths, monkeypatch, tmp_path):
     monkeypatch.setattr(mailer, 'send_html_email',
                         lambda to, subject, body, attachments=None, sender_email=None, sender_user_id=None, cc=None, bcc=None:
                         sent.append((to, subject, body, sender_email, cc)))
+    class _Dec1(datetime):  # 설정 저장 시각(set_at)을 실제 오늘이 아닌 2026-12-01 로 — 실행 날짜와 무관하게
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 1, 9)
+    monkeypatch.setattr(hom, 'datetime', _Dec1)
     with auth.acting_as(HR | {'is_admin': True}):
         hom.save_contacts([{'dept': 'A', 'name': '김', 'email': 'a@x.com'}, {'dept': 'B', 'name': '이', 'email': 'b@x.com'}])
         hom.save_template('[발령] {발령일}', '회신 {회신일_월일}까지')
