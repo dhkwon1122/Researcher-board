@@ -246,6 +246,10 @@ services:
         NO_PROXY: "localhost,127.0.0.1,db,::1,samsungds.net,*.samsungds.net,*.samsung.net,12.0.0.0/8,10.0.0.0/8,192.0.0.0/8,172.0.0.0/8"
     container_name: researcher_board_bge_embed
     profiles: ["embed"]
+    # 서버 재부팅·도커 재시작 뒤에도 자동으로 다시 뜬다 (profile 서비스라 한 번은
+    # `docker compose --profile embed up -d bge-embed` 로 띄워 둬야 한다).
+    # 일부러 멈추려면 `docker stop researcher_board_bge_embed` — 그때는 다시 켜지지 않는다.
+    restart: unless-stopped
     environment:
       TZ: ${TZ:-Asia/Seoul}
       EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
