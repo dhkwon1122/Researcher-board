@@ -157,7 +157,7 @@ def day_off_reason(d: date) -> str:
         return '토요일' if d.weekday() == 5 else '일요일'
     try:
         import holidays as _h
-        name = _h.KR(years=[d.year]).get(d)
+        name = _h.KR(years=[d.year], language='ko').get(d)  # 서버 로캘이 영어면 영문 이름이 나오므로 한국어로 고정
     except ImportError:
         name = None
     if name:
